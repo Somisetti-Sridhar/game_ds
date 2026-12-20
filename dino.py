@@ -1,6 +1,8 @@
 import tkinter as tk
 import random
 
+from collections import deque
+
 
 class DinoGame:
 
@@ -43,7 +45,8 @@ class DinoGame:
         self.gravity = 0.8
         self.jump_force = -13
 
-        self.obstacles = []
+        # self.obstacles = []
+        self.obstacles = deque()
 
         self.speed = 6
         self.spawn_timer = 80
@@ -89,11 +92,19 @@ class DinoGame:
         for obstacle in self.obstacles:
             obstacle["x"] -= self.speed
 
-        self.obstacles = [
-            obstacle
-            for obstacle in self.obstacles
-            if obstacle["x"] + obstacle["width"] > 0
-        ]
+        # self.obstacles = [
+        #     obstacle
+        #     for obstacle in self.obstacles
+        #     if obstacle["x"] + obstacle["width"] > 0
+        # ]
+        
+        while self.obstacles:
+            first = self.obstacles[0]
+            
+            if first["x"] + first["width"] <= 0:
+                self.obstacles.popleft()
+            else:
+                break
 
     def check_collison(self):
         for obstacle in self.obstacles:
