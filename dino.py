@@ -47,6 +47,7 @@ class DinoGame:
 
         # self.obstacles = []
         self.obstacles = deque()
+        self.obstacle_gap = 2
 
         self.speed = 6
         self.spawn_timer = 80
@@ -70,17 +71,24 @@ class DinoGame:
             self.velocity = 0
 
     def spawn_obstacle(self):
-        width = random.randint(15, 30)
-        height = random.randint(25, 50)
+        group_size = random.randint(1, 3)
+        x = self.WIDTH
+        
+        for _ in range(group_size):
+        
+            width = random.randint(15, 30)
+            height = random.randint(25, 50)
 
-        obstacle = {
-            "x": self.WIDTH,
-            "y": self.GROUND - height,
-            "width": width,
-            "height": height,
-        }
+            obstacle = {
+                "x": x,
+                "y": self.GROUND - height,
+                "width": width,
+                "height": height,
+            }
 
-        self.obstacles.append(obstacle)
+            self.obstacles.append(obstacle)
+            
+            x += width + self.obstacle_gap
 
     def update_obstacles(self):
         self.spawn_timer -= 1
