@@ -49,6 +49,9 @@ class FlappyDragon:
         self.speed = 6
         self.spwan_timer  = 50
         
+        self.score = 0
+        self.game_over = False
+        
     def fly(self, event=None):
         if not self.game_over:
             if self.dragon_y > self.GROUND and (self.dragon_y-self.dragon_height) < self.CEILING:
@@ -99,6 +102,86 @@ class FlappyDragon:
                 if obstacle["x"] + obstacle["width"] > 0
             ]
             
+    def check_collision(self):
+        for obstacle in self.obstacles:
+            
+            horizontal_overlap = (
+                self.dragon_x < obstacle["x"] + obstacle["width"]
+                and 
+                self.dragon_x + self.dragon_width > obstacle["x"]
+            )
+            # to do: formulate logic for top and bottom collision check
+            vertical_overlap = (
+                self.dragon_y
+            )
+            
+            if horizontal_overlap and vertical_overlap:
+                return True
+            
+        return False
     
+    def draw_dragon(self):
+        x = self.dino_x
+        y = self.dino_y
+        # todo: implement dragon using tk
+        
+    def draw_obstacles(self):
+        for obstacle in self.obstacles:
+            x = obstacle["x"]
+            y = obstacle["y"]
+            w = obstacle["width"]
+            h = obstacle["height"]
+            
+        # todo: implement obstacles
+        
+    def render(self):
+        self.canvas.delete("all")
+        
+        self.canvas.create_line(
+            0, self.GROUND,
+            self.WIDTH, self.GROUND,
+            fill = "#535353",
+            width=2,
+        )
+        
+        self.canvas.create_line(
+            0, self.CEILING,
+            self.WIDTH, self.GROUND,
+            fill="#535353",
+            width=2,
+        )
+        
+        self.draw_dragon()
+        self.draw_obstacles()
+        
+        self.canvas.create_text(
+            self.WIDTH - 20, 25,
+            text=f"HI {self.high_score:05d} {self.score:05d}",
+            anchor = "e",
+            font = ("Consolos", 16, "bold"),
+            fill="#535353",
+        )
+        
+        self.canvas.create_text(
+            self.WIDTH // 2, 280,
+            text="SPACE: Jump | R: Restart | ESC: Exit",
+            font=("consolos", 11),
+            fill="#777777"
+        )
+        
+        if self.game_over:
+            self.canvas.create_text(
+                self.WIDTH // 2, 110,
+                text = "G A M E  O V E R",
+                font = ("Consolos", 24, "bold"),
+                fill = "#C11C1C",
+            )
+            
+        self.canvas.create_text(
+            self.WIDTH // 2, 150,
+            text = "Press R to restart",
+            font = ("Consolos", 14),
+            fill = "#535353",
+        )
         
         

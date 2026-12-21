@@ -231,7 +231,7 @@ class DinoGame:
                 self.WIDTH // 2, 110,
                 text = "G A M E  O V E R",
                 font = ("Consolos", 24, "bold"),
-                fill = "#535353",
+                fill = "#C11C1C",
             )
             
             self.canvas.create_text(
