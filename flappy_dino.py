@@ -58,6 +58,47 @@ class FlappyDragon:
         self.velocity += self.gravity
         self.dino_y += self.velocity
         
+    def spawn_obstacle(self):
+        gap_height = random.randint(self.dragon_height+self.velocity, 100)
+        x = self.WIDTH
+        
+        width = 35
+        top_height = random.randint(20, self.HEIGHT - gap_height - 20)
+        bottom_height = self.HEIGHT - top_height - gap_height
+        
+        top_obstacle = {
+            "x": x,
+            "y": self.CEILING,
+            "width": width,
+            "height": top_height,
+        }
+        
+        bottom_obstacle = {
+            "x": x,
+            "y": top_height + gap_height,
+            "width": width,
+            "height": bottom_height
+        }
+        
+        self.obstacles.append(top_obstacle)
+        self.obstacles.append(bottom_height)
+        
+    def update_obstacles(self):
+        self.spwan_timer -= 1
+        
+        if self.spwan_timer <= 0:
+            self.spawn_obstacle()
+            self.spwan_timer = random.randint(45, 65)
+            
+            for obstacle in self.obstacles:
+                obstacle["x"] -= self.speed
+                
+            self.obstacles = [
+                obstacle
+                for obstacle in self.obstacles
+                if obstacle["x"] + obstacle["width"] > 0
+            ]
+            
     
         
         
