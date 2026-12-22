@@ -264,9 +264,8 @@ class DinoGame:
         
     def run(self):
         self.root.mainloop()
-        
+ 
+       
 if __name__ == "__main__":
     game = DinoGame()
     game.run()
-
-        
