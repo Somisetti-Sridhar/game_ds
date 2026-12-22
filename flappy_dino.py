@@ -70,9 +70,9 @@ class FlappyDragon:
         dragon_bottom = self.dragon_y + self.dragon_height
         
         if (
-            self.dragon_y <= self.CEILING
+            dragon_top <= self.CEILING
             or
-            self.dragon_y + self.dragon_height >= self.GROUND
+            dragon_bottom >= self.GROUND
         ):
             self.game_over = True
         
