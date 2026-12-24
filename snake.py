@@ -89,8 +89,15 @@ class Snake:
         if (fruit_x, fruit_y) in self.snake:
             self.spawn_fruit()
             
-    
-        
+    def eat_fruit(self):
+        if self.old_direction ==  -self.direction:
+            self.direction = self.old_direction
+            
+            head_x, head_y = self.snake[0]
+            dx, dy = self.direction
+            
+            new_head = head_x + dx, head_y + dy
+            self.snake.appendleft(new_head)
         
         
         
