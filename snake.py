@@ -98,8 +98,41 @@ class Snake:
             
             new_head = head_x + dx, head_y + dy
             self.snake.appendleft(new_head)
+            
+            
+    # todo: implement snake and others
+    
+    def game_loop(self):
+        if self.started and not self.game_over:
+
+            self.update_snake()
+
+            if not self.game_over:
+                self.update_obstacles()
+
+                if self.check_collision():
+                    self.game_over = True
+
+            if self.game_over:
+                self.high_score = max(self.high_score, self.score)
+            else:
+                self.score += 1
+                self.speed = min(15, 6 + self.score / 1000)
+
+        self.render()
+
+        self.root.after(16, self.game_loop)
         
+    def restart(self, event=None):
+        self.high_score = max(self.high_score, self.score)
+        self.reset()
+
+    def run(self):
+        self.root.mainloop()
         
+if __name__ == "__main__":
+    game = Snake()
+    game.run()        
         
         
         
